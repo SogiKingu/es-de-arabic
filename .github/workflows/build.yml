@@ -38,6 +38,7 @@ jobs:
           $skip = $have -and '${{ inputs.force }}' -ne 'true'
           "skip=$($skip.ToString().ToLower())" >> $env:GITHUB_OUTPUT
           "ES-DE $tag, already built: $have"
+          exit 0
 
       - name: ES-DE source + our changes
         if: steps.ver.outputs.skip != 'true'
@@ -49,6 +50,7 @@ jobs:
           if ($LASTEXITCODE) { throw 'our code changes do not fit this ES-DE version' }
           git apply --3way ../patches/our-arabic.patch
           if ($LASTEXITCODE) { git checkout -- locale/po/ar_SA.po; "::warning::Arabic translation fixes do not fit: the upstream translation is used" }
+          exit 0
 
       - name: Libraries
         if: steps.ver.outputs.skip != 'true'
@@ -93,5 +95,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = '${{ steps.ver.outputs.tag }}'
-          gh release delete $tag --yes --cleanup-tag 2>$null
+          gh release delete $tag --yes --cleanup-tag 2>$null; $global:LASTEXITCODE = 0
           gh release create $tag "ES-DE-$tag-arabic-portable.zip" --title "ES-DE $tag (Arabic fixes)" --notes "ES-DE $tag with our changes: Quit in the Options menu of the locked UI mode, Arabic text direction fix, Arabic translation fixes. Built from the official source; portable folder."

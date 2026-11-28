@@ -24,6 +24,37 @@ index a23c64a92..eedc0db96 100644
  #if defined(__APPLE__)
          addEntry(_("QUIT ES-DE"), mMenuColorPrimary, false, [this] { openQuitMenu(); });
  #elif defined(__ANDROID__)
+diff --git a/es-app/src/views/GamelistBase.cpp b/es-app/src/views/GamelistBase.cpp
+index ab9c3b6ce..e5afb95d0 100644
+--- a/es-app/src/views/GamelistBase.cpp
++++ b/es-app/src/views/GamelistBase.cpp
+@@ -263,9 +263,10 @@ bool GamelistBase::input(InputConfig* config, Input input)
+                  !CollectionSystemsManager::getInstance()->isEditing()) {
+             return true;
+         }
++        // Our build: the favorite button also works in the locked (kiosk) mode, so "Oasis Play" can
++        // add and remove favorites; the other kiosk locks (settings, deleting, editing) stay.
+         else if (config->isMappedTo("y", input) &&
+-                 !UIModeController::getInstance()->isUIModeKid() &&
+-                 !UIModeController::getInstance()->isUIModeKiosk()) {
++                 !UIModeController::getInstance()->isUIModeKid()) {
+             // Notify the user if attempting to add a custom collection to a custom collection.
+             if (CollectionSystemsManager::getInstance()->isEditing() &&
+                 mRoot->getSystem()->isGameSystem() && getCursor()->getType() != PLACEHOLDER &&
+diff --git a/es-app/src/views/GamelistView.cpp b/es-app/src/views/GamelistView.cpp
+index 4d94c3572..0e2196552 100644
+--- a/es-app/src/views/GamelistView.cpp
++++ b/es-app/src/views/GamelistView.cpp
+@@ -610,8 +610,7 @@ std::vector<HelpPrompt> GamelistView::getHelpPrompts()
+              (mRoot->getSystem()->getThemeFolder() != "custom-collections" ||
+               !mCursorStack.empty()) &&
+              !UIModeController::getInstance()->isUIModeKid() &&
+-             !UIModeController::getInstance()->isUIModeKiosk() &&
+-             (Settings::getInstance()->getBool("FavoritesAddButton") ||
++             (Settings::getInstance()->getBool("FavoritesAddButton") ||   // our build: also in kiosk mode
+               CollectionSystemsManager::getInstance()->isEditing())) {
+         std::string prompt {CollectionSystemsManager::getInstance()->getEditingCollection()};
+         if (prompt == "Favorites")
 diff --git a/es-core/src/resources/Font.cpp b/es-core/src/resources/Font.cpp
 index 01cd0c98c..4fe641464 100644
 --- a/es-core/src/resources/Font.cpp

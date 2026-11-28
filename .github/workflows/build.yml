@@ -52,6 +52,9 @@ jobs:
           if ($LASTEXITCODE) { git checkout -- locale/po/ar_SA.po; "::warning::Arabic translation fixes do not fit: the upstream translation is used" }
           exit 0
 
+      - uses: ilammy/msvc-dev-cmd@v1
+        if: steps.ver.outputs.skip != 'true'
+
       - name: Libraries
         if: steps.ver.outputs.skip != 'true'
         shell: cmd
@@ -59,9 +62,6 @@ jobs:
         run: |
           call tools\Windows_dependencies_setup.bat
           call tools\Windows_dependencies_build.bat
-
-      - uses: ilammy/msvc-dev-cmd@v1
-        if: steps.ver.outputs.skip != 'true'
 
       - name: Build
         if: steps.ver.outputs.skip != 'true'

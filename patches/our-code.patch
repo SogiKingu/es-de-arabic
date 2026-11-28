@@ -1,5 +1,5 @@
 diff --git a/es-app/src/guis/GuiMenu.cpp b/es-app/src/guis/GuiMenu.cpp
-index a23c64a..eedc0db 100644
+index a23c64a92..eedc0db96 100644
 --- a/es-app/src/guis/GuiMenu.cpp
 +++ b/es-app/src/guis/GuiMenu.cpp
 @@ -67,7 +67,9 @@ GuiMenu::GuiMenu()
@@ -25,10 +25,70 @@ index a23c64a..eedc0db 100644
          addEntry(_("QUIT ES-DE"), mMenuColorPrimary, false, [this] { openQuitMenu(); });
  #elif defined(__ANDROID__)
 diff --git a/es-core/src/resources/Font.cpp b/es-core/src/resources/Font.cpp
-index 01cd0c9..0737ebb 100644
+index 01cd0c98c..4fe641464 100644
 --- a/es-core/src/resources/Font.cpp
 +++ b/es-core/src/resources/Font.cpp
-@@ -654,6 +654,15 @@ void Font::shapeText(const std::string& text, std::vector<ShapeSegment>& segment
+@@ -317,6 +317,59 @@ TextCache* Font::buildTextCache(const std::string& text,
+     shapeText(text, segmentsHB);
+     wrapText(segmentsHB, maxLength, height, lineSpacing, multiLine, needGlyphsPos);
+ 
++    // Our build: segments are drawn left to right in reading order. When the text starts with
++    // Arabic (its first letter is right-to-left), each line is drawn from right to left instead,
++    // so "7 دقائق" or "منذ 11 ساعة" read correctly. Spaces at the end of a left-to-right part
++    // (such as a number) move to its other side. Text being edited is left as it is.
++    if (!needGlyphsPos && segmentsHB.size() > 1) {
++        bool baseRTL {false};
++        for (size_t pos {0}; pos < text.length();) {
++            const unsigned int c {Utils::String::chars2Unicode(text, pos)};
++            if ((c >= 0x0590 && c <= 0x08FF) || (c >= 0xFB1D && c <= 0xFDFF) ||
++                (c >= 0xFE70 && c <= 0xFEFF)) {
++                baseRTL = true;
++                break;
++            }
++            if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= 0x00C0 && c < 0x0590))
++                break;
++        }
++        if (baseRTL) {
++            size_t lineStart {0};
++            for (size_t i {0}; i <= segmentsHB.size(); ++i) {
++                if (i < segmentsHB.size() && !segmentsHB[i].lineBreak)
++                    continue;
++                if (i - lineStart > 1) {
++                    for (size_t j {lineStart}; j < i; ++j) {
++                        ShapeSegment& seg {segmentsHB[j]};
++                        if (seg.rightToLeft || seg.glyphIndexes.size() < 2)
++                            continue;
++                        unsigned int space {32};
++                        if (seg.doShape) {
++                            if (seg.fontHB == mFontHB)
++                                space = mSpaceGlyph;
++                            else if (sFallbackSpaceGlyphs.find(seg.fontHB) !=
++                                     sFallbackSpaceGlyphs.cend())
++                                space = sFallbackSpaceGlyphs[seg.fontHB];
++                            else
++                                continue;
++                        }
++                        size_t trailing {0};
++                        while (trailing < seg.glyphIndexes.size() &&
++                               seg.glyphIndexes[seg.glyphIndexes.size() - 1 - trailing].first ==
++                                   space)
++                            ++trailing;
++                        if (trailing > 0 && trailing < seg.glyphIndexes.size())
++                            std::rotate(seg.glyphIndexes.begin(),
++                                        seg.glyphIndexes.end() - trailing,
++                                        seg.glyphIndexes.end());
++                    }
++                    std::reverse(segmentsHB.begin() + lineStart, segmentsHB.begin() + i);
++                }
++                lineStart = i + 1;
++            }
++        }
++    }
++
+     size_t segmentIndex {0};
+     float x {0.0f};
+     float y {offsetY + ((yBot + yTop) / 2.0f)};
+@@ -654,6 +707,21 @@ void Font::shapeText(const std::string& text, std::vector<ShapeSegment>& segment
      bool addSegment {false};
      bool shapeSegment {true};
      bool lastWasNoShaping {false};
@@ -40,22 +100,29 @@ index 01cd0c9..0737ebb 100644
 +        return (c >= 0x0590 && c <= 0x08FF) || (c >= 0xFB1D && c <= 0xFDFF) ||
 +               (c >= 0xFE70 && c <= 0xFEFF);
 +    };
++    // Spaces and ASCII punctuation have no direction of their own: they stay in the current
++    // segment, so brackets inside Arabic text are shaped (and mirrored) with it.
++    auto isNeutral = [](unsigned int c) {
++        return c == ' ' || (c >= '!' && c <= '/') || (c >= ':' && c <= '@') ||
++               (c >= '[' && c <= '`') || (c >= '{' && c <= '~');
++    };
 +    int lastDir {-1}; // -1 = none yet, 0 = left-to-right, 1 = right-to-left
  
      // Step 1, build segments.
  
-@@ -667,6 +676,10 @@ void Font::shapeText(const std::string& text, std::vector<ShapeSegment>& segment
+@@ -667,6 +735,11 @@ void Font::shapeText(const std::string& text, std::vector<ShapeSegment>& segment
          if (currGlyph == nullptr)
              continue;
          byteLength = textCursor - lastCursor;
 +        const int currDir {isRTL(unicode) ? 1 : 0};
-+        const bool dirChanged {unicode != ' ' && lastDir != -1 && currDir != lastDir};
-+        if (unicode != ' ')
++        const bool neutral {isNeutral(unicode)};
++        const bool dirChanged {!neutral && lastDir != -1 && currDir != lastDir};
++        if (!neutral)
 +            lastDir = currDir;
  
          if (unicode == '\n' || currGlyph->fontHB == nullptr) {
              // We need to add a segment if there is a line break, or if no font is set as the
-@@ -687,10 +700,12 @@ void Font::shapeText(const std::string& text, std::vector<ShapeSegment>& segment
+@@ -687,10 +760,12 @@ void Font::shapeText(const std::string& text, std::vector<ShapeSegment>& segment
              // Last (and possibly only) segment for this text.
              addSegment = true;
              // In case the font changed for the last character.

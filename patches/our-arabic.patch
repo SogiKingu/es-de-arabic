@@ -1,7 +1,21 @@
 diff --git a/locale/po/ar_SA.po b/locale/po/ar_SA.po
-index cfc0244..e6b497f 100644
+index cfc024476..545acbe00 100644
 --- a/locale/po/ar_SA.po
 +++ b/locale/po/ar_SA.po
+@@ -135,11 +135,11 @@ msgstr[5] "تحتوي هذه المجموعة على %i لعبة: '%s', '%s' and
+ #, c-format
+ msgctxt "theme"
+ msgid "'%s' is filtered so there may be more games available"
+-msgstr "'%s' تم تصفيتها حتى يكون هناك المزيد من الألعاب المتاحة"
++msgstr "تمت تصفية '%s' لذلك قد يكون هناك المزيد من الألعاب"
+ 
+ #, c-format
+ msgid "DELETED COLLECTION '%s'"
+-msgstr "'%s' مجموعة المحذوفة"
++msgstr "تم حذف مجموعة '%s'"
+ 
+ msgctxt "theme"
+ msgid "unknown"
 @@ -149,21 +149,21 @@ msgstr "مجهول"
  msgctxt "theme"
  msgid "%i minute"
@@ -30,15 +44,50 @@ index cfc0244..e6b497f 100644
  msgstr[4] "%i ساعة"
  msgstr[5] "%i ساعة"
  
+@@ -585,10 +585,10 @@ msgid "BACK COVERS"
+ msgstr "الأغطية الخلفية"
+ 
+ msgid "MARQUEES (WHEELS)"
+-msgstr "(عجلات) ماركي"
++msgstr "ماركي (عجلات)"
+ 
+ msgid "3D BOXES"
+-msgstr "3D صناديق"
++msgstr "صناديق 3D"
+ 
+ msgid "PHYSICAL MEDIA"
+ msgstr "الوسائط المادية"
 @@ -660,7 +660,7 @@ msgstr "لا تحدد شيء"
  msgid "IMPORTED %i ENTRY"
  msgid_plural "IMPORTED %i ENTRIES"
  msgstr[0] "تم استيراد %i إدخال"
 -msgstr[1] "تم استيراد إدخال %i"
-+msgstr[1] "%i تم استيراد إدخال"
++msgstr[1] "تم استيراد %i إدخال"
  msgstr[2] "تم استيراد إدخالان"
  msgstr[3] "تم استيراد %i إدخالات"
  msgstr[4] "تم استيراد %i إدخالاً"
+@@ -703,7 +703,7 @@ msgid "EDIT THIS GAME'S METADATA"
+ msgstr "تحرير بيانات تعريف هذه اللعبة"
+ 
+ msgid "ENTER FOLDER (OVERRIDE FOLDER LINK)"
+-msgstr "(رابط المجلد تجاوز) أدخل المجلد"
++msgstr "أدخل المجلد (تجاوز رابط المجلد)"
+ 
+ msgid "CLOSE"
+ msgstr "إغلاق"
+@@ -718,10 +718,10 @@ msgid "apply"
+ msgstr "تطبيق"
+ 
+ msgid "close (apply)"
+-msgstr "(تطبيق) إغلاق"
++msgstr "إغلاق (تطبيق)"
+ 
+ msgid "close (cancel)"
+-msgstr "(إلغاء) إغلاق"
++msgstr "إغلاق (إلغاء)"
+ 
+ msgid "LAUNCHING GAME"
+ msgstr "تشغيل لعبة"
 @@ -781,7 +781,7 @@ msgid "UTILITIES"
  msgstr "الفحص"
  
@@ -48,6 +97,23 @@ index cfc0244..e6b497f 100644
  
  msgid "THEME"
  msgstr "الثيمة"
+@@ -814,13 +814,13 @@ msgid "THEME PROFILE"
+ msgstr "ملف تعريف الثيمة"
+ 
+ msgid "INSTANT (BUILT-IN)"
+-msgstr "(مدمجة) فوري"
++msgstr "فوري (مدمجة)"
+ 
+ msgid "SLIDE (BUILT-IN)"
+-msgstr "(مدمجة) شريحة"
++msgstr "شريحة (مدمجة)"
+ 
+ msgid "FADE (BUILT-IN)"
+-msgstr "(مدمج) تلاشي"
++msgstr "تلاشي (مدمج)"
+ 
+ msgid "THEME LANGUAGE"
+ msgstr "لغة الثيمة"
 @@ -985,7 +985,7 @@ msgid "MEDIA VIEWER SETTINGS"
  msgstr "إعدادات عارض الوسائط"
  
@@ -57,6 +123,15 @@ index cfc0244..e6b497f 100644
  
  msgid "ENABLE THEME VARIANT TRIGGERS"
  msgstr "تمكين مشغلات متغيرات الثيمة"
+@@ -1024,7 +1024,7 @@ msgid "AUDIO DRIVER"
+ msgstr "برنامج تشغيل الصوت"
+ 
+ msgid "AUDIO DRIVER (REQUIRES RESTART)"
+-msgstr "(إعادة التشغيل) برنامج تشغيل الصوت"
++msgstr "برنامج تشغيل الصوت (إعادة التشغيل)"
+ 
+ msgid "SYSTEM VOLUME"
+ msgstr "صوت النظام"
 @@ -1042,7 +1042,7 @@ msgid "PLAY AUDIO FOR MEDIA VIEWER VIDEOS"
  msgstr "تشغيل الصوت لمقاطع فيديو عارض الوسائط"
  
@@ -66,6 +141,108 @@ index cfc0244..e6b497f 100644
  
  msgid "ENABLE NAVIGATION SOUNDS"
  msgstr "تمكين أصوات الملاحة"
+@@ -1096,7 +1096,7 @@ msgid "ONLY ACCEPT INPUT FROM FIRST CONTROLLER"
+ msgstr "قبول الإدخال من وحدة التحكم الأولى فقط"
+ 
+ msgid "SWAP THE A/B AND X/Y BUTTONS"
+-msgstr "X/Y و A/B تبديل أزرار"
++msgstr "تبديل أزرار A/B و X/Y"
+ 
+ msgid "IGNORE KEYBOARD INPUT"
+ msgstr "تجاهل مدخلات لوحة المفاتيح"
+@@ -1143,10 +1143,10 @@ msgid "MAX PLAY TIME TRACKING"
+ msgstr "أقصى وقت لمتتابع وقت اللعب"
+ 
+ msgid "VRAM LIMIT"
+-msgstr "VRAM حد"
++msgstr "حد VRAM"
+ 
+ msgid "ANTI-ALIASING (MSAA)"
+-msgstr "(MSAA) مكافحة التعرجات"
++msgstr "مكافحة التعرجات (MSAA)"
+ 
+ msgid "2X"
+ msgstr "2x"
+@@ -1155,13 +1155,13 @@ msgid "4X"
+ msgstr "4x"
+ 
+ msgid "ANTI-ALIASING (MSAA) (REQUIRES RESTART)"
+-msgstr "(MSAA) (إعادة التشغيل) مكافحة التعرجات"
++msgstr "مكافحة التعرجات (MSAA) (إعادة التشغيل)"
+ 
+ msgid "DISPLAY/MONITOR INDEX"
+ msgstr "مؤشر العرض/الشاشة"
+ 
+ msgid "DISPLAY/MONITOR INDEX (REQUIRES RESTART)"
+-msgstr "(إعادة التشغيل) مؤشر العرض/الشاشة"
++msgstr "مؤشر العرض/الشاشة (إعادة التشغيل)"
+ 
+ msgid "ROTATE SCREEN"
+ msgstr "تدوير الشاشة"
+@@ -1176,7 +1176,7 @@ msgid "270 DEGREES"
+ msgstr "270 درجة"
+ 
+ msgid "ROTATE SCREEN (REQUIRES RESTART)"
+-msgstr "(إعادة التشغيل) تدوير الشاشة"
++msgstr "تدوير الشاشة (إعادة التشغيل)"
+ 
+ msgid "KEYBOARD QUIT SHORTCUT"
+ msgstr "اختصار الخروج في لوحة المفاتيح"
+@@ -1210,22 +1210,22 @@ msgid "INCLUDE PRERELEASES IN UPDATE CHECKS"
+ msgstr "تضمين الإصدارات المسبقة عند التحقق من التحديث"
+ 
+ msgid "HIDE TASKBAR (REQUIRES RESTART)"
+-msgstr "(إعادة التشغيل) إخفاء شريط المهام"
++msgstr "إخفاء شريط المهام (إعادة التشغيل)"
+ 
+ msgid "RUN IN BACKGROUND (WHILE GAME IS LAUNCHED)"
+-msgstr "(أثناء إطلاق اللعبة) تشغيل في الخلفية"
++msgstr "تشغيل في الخلفية (أثناء إطلاق اللعبة)"
+ 
+ msgid "VIDEO HARDWARE DECODING (EXPERIMENTAL)"
+-msgstr "(تجريبي) فك تشفير أجهزة الفيديو"
++msgstr "فك تشفير أجهزة الفيديو (تجريبي)"
+ 
+ msgid "UPSCALE VIDEO FRAME RATE TO 60 FPS"
+-msgstr "إطارًا في الثانية 60 رفع معدل إطارات الفيديو إلى"
++msgstr "رفع معدل إطارات الفيديو إلى 60 إطارًا في الثانية"
+ 
+ msgid "QUERY INSTALLED RETROARCH CORES (EXPERIMENTAL)"
+-msgstr "(تجريبي) المثبتة RetroArch استعلام عن نوى"
++msgstr "استعلام عن نوى RetroArch المثبتة (تجريبي)"
+ 
+ msgid "USE RETROARCH IN SAF MODE (NOT RECOMMENDED)"
+-msgstr "(غير مستحسن) SAF في وضع RETROARCH استخدم"
++msgstr "استخدم RETROARCH في وضع SAF (غير مستحسن)"
+ 
+ msgid "ENABLE ALTERNATIVE EMULATORS PER GAME"
+ msgstr "تمكين المحاكيات البديلة لكل لعبة"
+@@ -1246,13 +1246,13 @@ msgid "RUN BROWSING EVENTS AS NON-BLOCKING"
+ msgstr "تشغيل أحداث التصفح كأحداث غير مانعة"
+ 
+ msgid "ONLY SHOW GAMES FROM GAMELIST.XML FILES"
+-msgstr "gamelist.xml عرض الألعاب فقط من ملفات"
++msgstr "عرض الألعاب فقط من ملفات gamelist.xml"
+ 
+ msgid "STRIP EXTRA MAME NAME INFO (REQUIRES RESTART)"
+-msgstr "(إعادة التشغيل) الإضافية MAME إزالة معلومات اسم"
++msgstr "إزالة معلومات اسم MAME الإضافية (إعادة التشغيل)"
+ 
+ msgid "DISABLE DESKTOP COMPOSITION (REQUIRES RESTART)"
+-msgstr "(إعادة التشغيل) تعطيل تكوين سطح المكتب"
++msgstr "تعطيل تكوين سطح المكتب (إعادة التشغيل)"
+ 
+ msgid "BACK BUTTON/BACK SWIPE EXITS APP"
+ msgstr "زر العودة/الظهر يخرج من التطبيق"
+@@ -1267,7 +1267,7 @@ msgid "ENABLE MENU IN KID MODE"
+ msgstr "تفعيل القائمة في وضع الأطفال"
+ 
+ msgid "SHOW QUIT MENU (REBOOT AND POWER OFF ENTRIES)"
+-msgstr "(إيقاف وإعادة تشغيل الإدخالات) إظهر قائمة الخروج"
++msgstr "إظهار قائمة الخروج (إعادة التشغيل وإيقاف التشغيل)"
+ 
+ msgid "GAME IMPORTER"
+ msgstr "مستورد اللعبة"
 @@ -1341,7 +1341,7 @@ msgstr "إعدادات عارض الوسائط"
  
  msgctxt "short"
@@ -75,21 +252,116 @@ index cfc0244..e6b497f 100644
  
  msgid "ENABLE LAUNCH ON OTHER SCREEN"
  msgstr "تفعيل التشغيل على شاشة أخرى"
-@@ -1442,7 +1442,7 @@ msgid "%i OF %i GAME PROCESSED"
+@@ -1441,8 +1441,8 @@ msgstr "لم تبدأ"
+ msgid "%i OF %i GAME PROCESSED"
  msgid_plural "%i OF %i GAMES PROCESSED"
  msgstr[0] "تمت معالجة %i لعبة من أصل %i"
- msgstr[1] "تمت معالجة لعبة %i من أصل %i"
+-msgstr[1] "تمت معالجة لعبة %i من أصل %i"
 -msgstr[2] "تمت معالجة لعبتين من أصل %i"
-+msgstr[2] "%i تمت معالجة لعبتين من أصل"
++msgstr[1] "تمت معالجة %i لعبة من أصل %i"
++msgstr[2] "تمت معالجة %i لعبة من أصل %i"
  msgstr[3] "تمت معالجة %i ألعاب من أصل %i"
  msgstr[4] "تمت معالجة %i اللعبة من أصل %i"
  msgstr[5] "تمت معالجة %i اللعبة من أصل %i"
+@@ -1457,7 +1457,7 @@ msgid "Skipped:"
+ msgstr "تم تخطيه:"
+ 
+ msgid "Skipped (existing):"
+-msgstr "(موجود): تم تخطيه"
++msgstr "تم تخطيه (موجود):"
+ 
+ msgid "Failed:"
+ msgstr "فشل:"
+@@ -1478,7 +1478,7 @@ msgid "pause processing"
+ msgstr "إيقاف المعالجة"
+ 
+ msgid "close (abort processing)"
+-msgstr "(إلغاء المعالجة) إغلاق"
++msgstr "إغلاق (إلغاء المعالجة)"
+ 
+ msgid "RUNNING..."
+ msgstr "...جري"
+@@ -1493,7 +1493,7 @@ msgid "DONE"
+ msgstr "إنتهي"
+ 
+ msgid "done (close)"
+-msgstr "(إغلاق) تم"
++msgstr "تم (إغلاق)"
+ 
+ msgid ""
+ "THIS WILL REMOVE ALL MEDIA FILES WHERE NO MATCHING GAME FILES CAN BE FOUND. "
+@@ -1690,13 +1690,13 @@ msgid "start scraper"
+ msgstr "بدء مكشطة"
+ 
+ msgid "SCREENSCRAPER USERNAME"
+-msgstr "SCREENSCRAPER اسم المستخدم"
++msgstr "اسم المستخدم SCREENSCRAPER"
+ 
+ msgid "SCREENSCRAPER PASSWORD"
+-msgstr "SCREENSCRAPER كلمة مرور"
++msgstr "كلمة مرور SCREENSCRAPER"
+ 
+ msgid "USE THIS ACCOUNT FOR SCREENSCRAPER"
+-msgstr "SCREENSCRAPER استخدم هذا الحساب لـ"
++msgstr "استخدم هذا الحساب لـ SCREENSCRAPER"
+ 
+ msgid "GAME NAMES"
+ msgstr "أسماء الألعاب"
+@@ -1723,10 +1723,10 @@ msgid "BOX BACK COVER IMAGES"
+ msgstr "صور الغلاف الخلفي للصندوق"
+ 
+ msgid "MARQUEE (WHEEL) IMAGES"
+-msgstr "(عجلة) صور ماركي"
++msgstr "صور ماركي (عجلة)"
+ 
+ msgid "3D BOX IMAGES"
+-msgstr "3D صور الصندوق"
++msgstr "صور الصندوق 3D"
+ 
+ msgid "PHYSICAL MEDIA IMAGES"
+ msgstr "صور الوسائط المادية"
+@@ -1808,7 +1808,7 @@ msgid "GENERATE MIXIMAGES WHEN SCRAPING"
+ msgstr "توليد الصور المخطلطة عند الكشط"
+ 
+ msgid "OVERWRITE MIXIMAGES (SCRAPER/OFFLINE GENERATOR)"
+-msgstr "(مولد غير متصل) استبدال الصور المخطلطة"
++msgstr "استبدال الصور المخطلطة (مولد غير متصل)"
+ 
+ msgid "REMOVE LETTERBOXES FROM SCREENSHOTS"
+ msgstr "إزالة صناديق الخطاب من لقطات الشاشة"
+@@ -1826,7 +1826,7 @@ msgid "INCLUDE BOX IMAGE"
+ msgstr "تضمين صورة صندوق"
+ 
+ msgid "USE COVER IMAGE IF 3D BOX IS MISSING"
+-msgstr "مفقودًا 3D استخدم صورة الغلاف إذا كان الصندوق"
++msgstr "استخدم صورة الغلاف إذا كان الصندوق 3D مفقودًا"
+ 
+ msgid "INCLUDE PHYSICAL MEDIA IMAGE"
+ msgstr "تضمين صورة الوسائط المادية"
+@@ -1920,7 +1920,7 @@ msgid "OVERWRITE FILES AND DATA"
+ msgstr "استبدال الملفات والبيانات"
+ 
+ msgid "SEARCH USING FILE HASHES (NON-INTERACTIVE MODE)"
+-msgstr "(الوضع غير التفاعلي) بحث ملفات باستخدام هاشات"
++msgstr "بحث ملفات باستخدام هاشات (الوضع غير التفاعلي)"
+ 
+ msgid "SEARCH USING METADATA NAMES"
+ msgstr "البحث باستخدام أسماء البيانات الوصفية"
+@@ -1998,7 +1998,7 @@ msgstr[5] "لعبة"
+ 
+ #, c-format
+ msgid "GAME %i OF %i"
+-msgstr "%i من أصل %i ألعاب"
++msgstr "لعبة %i من أصل %i"
+ 
+ msgid "NO GAMES WERE SCRAPED"
+ msgstr "لم يتم كشط أي ألعاب"
 @@ -2017,7 +2017,7 @@ msgstr[5] "تم كشط %i لعبة بنجاح"
  msgid "%i GAME SKIPPED"
  msgid_plural "%i GAMES SKIPPED"
  msgstr[0] "تم تخطي %i لعبة"
 -msgstr[1] "تم تخطي لعبة %i"
-+msgstr[1] "%i تم تخطي لعبة"
++msgstr[1] "تم تخطي %i لعبة"
  msgstr[2] "تم تخطي لعبتين"
  msgstr[3] "تم تخطي %i ألعاب"
  msgstr[4] "تم تخطي %i لعبة"
@@ -98,16 +370,20 @@ index cfc0244..e6b497f 100644
  msgid_plural "%i REMAINING"
  msgstr[0] "متبقي %i لعبة"
 -msgstr[1] "متبقي لعبة %i"
-+msgstr[1] "%i متبقي لعبة"
++msgstr[1] "متبقي %i لعبة"
  msgstr[2] "متبقي لعبتين"
  msgstr[3] "متبقي %i ألعاب"
  msgstr[4] "متبقي %i لعبة"
-@@ -2079,10 +2079,10 @@ msgid "back (cancel)"
- msgstr "(إلغاء) العودة"
+@@ -2076,13 +2076,13 @@ msgid "accept result"
+ msgstr "قبول النتيجة"
+ 
+ msgid "back (cancel)"
+-msgstr "(إلغاء) العودة"
++msgstr "العودة (إلغاء)"
  
  msgid "START SCREENSAVER AFTER (MINUTES)"
 -msgstr "(دقائق) ابدأ شاشة التوقف بعد"
-+msgstr "(دقائق) ابدأ حافظ الشاشة بعد"
++msgstr "ابدأ حافظ الشاشة بعد (دقائق)"
  
  msgid "SCREENSAVER TYPE"
 -msgstr "نوع شاشة التوقف"
@@ -115,7 +391,7 @@ index cfc0244..e6b497f 100644
  
  msgid "DIM"
  msgstr "خافت"
-@@ -2094,16 +2094,16 @@ msgid "VIDEO"
+@@ -2094,19 +2094,19 @@ msgid "VIDEO"
  msgstr "فيديو"
  
  msgid "ENABLE SCREENSAVER CONTROLS"
@@ -135,8 +411,12 @@ index cfc0244..e6b497f 100644
 +msgstr "عرض الشرائح حافظ الشاشة"
  
  msgid "SWAP IMAGES AFTER (SECONDS)"
- msgstr "(ثواني) تبديل الصور بعد"
-@@ -2130,7 +2130,7 @@ msgid "CUSTOM IMAGE DIRECTORY"
+-msgstr "(ثواني) تبديل الصور بعد"
++msgstr "تبديل الصور بعد (ثواني)"
+ 
+ msgid "ONLY INCLUDE FAVORITE GAMES"
+ msgstr "تضمين الألعاب المفضلة فقط"
+@@ -2130,10 +2130,10 @@ msgid "CUSTOM IMAGE DIRECTORY"
  msgstr "مسار الصور المخصصة"
  
  msgid "VIDEO SCREENSAVER"
@@ -144,8 +424,48 @@ index cfc0244..e6b497f 100644
 +msgstr "فيديو حافظ الشاشة"
  
  msgid "SWAP VIDEOS AFTER (SECONDS)"
- msgstr "(ثواني) تبادل الفيديو بعد"
-@@ -2697,14 +2697,14 @@ msgid "no"
+-msgstr "(ثواني) تبادل الفيديو بعد"
++msgstr "تبادل الفيديو بعد (ثواني)"
+ 
+ msgid "RENDER BLUR"
+ msgstr "عرض ضبابي"
+@@ -2154,7 +2154,7 @@ msgid "DISPLAY BATTERY CHARGE PERCENTAGE"
+ msgstr "عرض نسبة شحن البطارية"
+ 
+ msgid "DOWNLOADING THEMES LIST 100%"
+-msgstr "قائمة الثيمات تنزيل 100 ٪"
++msgstr "تنزيل قائمة الثيمات 100%"
+ 
+ msgid "REPOSITORY HAS DIVERGED FROM ORIGIN"
+ msgstr "تباعد المستودع من الأصل"
+@@ -2286,7 +2286,7 @@ msgid "SHALLOW"
+ msgstr "أجوف"
+ 
+ msgid "NOT INSTALLED (NEW)"
+-msgstr "(جديد) غير مثبت"
++msgstr "غير مثبت (جديد)"
+ 
+ msgid "NOT INSTALLED"
+ msgstr "غير مثبت"
+@@ -2481,7 +2481,7 @@ msgstr "لعبة أطفال"
+ 
+ msgctxt "metadata"
+ msgid "KIDGAME (ONLY AFFECTS BADGES)"
+-msgstr "(يؤثر فقط على الشارات) لعبة أطفال"
++msgstr "لعبة أطفال (يؤثر فقط على الشارات)"
+ 
+ msgctxt "metadata"
+ msgid "HIDDEN"
+@@ -2585,7 +2585,7 @@ msgstr "خطأ في تحميل صورة الوسائط الفعلية، ملف 
+ 
+ #, c-format
+ msgid "PAGE %s OF %s"
+-msgstr "%s صفحة من أصل %s"
++msgstr "صفحة %s من أصل %s"
+ 
+ msgid "pan"
+ msgstr "مِقلاة"
+@@ -2697,18 +2697,18 @@ msgid "no"
  msgstr "لا"
  
  msgid "screensaver"
@@ -156,31 +476,37 @@ index cfc0244..e6b497f 100644
  msgctxt "theme"
  msgid "%i game"
  msgid_plural "%i games"
- msgstr[0] "لعبة %i"
--msgstr[1] "%i لعبة"
-+msgstr[1] "لعبة %i"
+-msgstr[0] "لعبة %i"
++msgstr[0] "%i لعبة"
+ msgstr[1] "%i لعبة"
  msgstr[2] "لعبتين"
- msgstr[3] "ألعاب %i"
- msgstr[4] "لعبة %i"
-@@ -2714,12 +2714,12 @@ msgstr[5] "لعبة %i"
- msgctxt "theme"
- msgid "(%i favorite)"
- msgid_plural "(%i favorites)"
--msgstr[0] "(%i مفضلة)"
--msgstr[1] "(%i مفضلة)"
--msgstr[2] "(%i مفضلة)"
--msgstr[3] "(%i مفضلة)"
--msgstr[4] "(%i مفضلة)"
--msgstr[5] "(%i مفضلة)"
-+msgstr[0] "(مفضلة %i)"
-+msgstr[1] "(مفضلة %i)"
-+msgstr[2] "(مفضلة %i)"
-+msgstr[3] "(مفضلة %i)"
-+msgstr[4] "(مفضلة %i)"
-+msgstr[5] "(مفضلة %i)"
+-msgstr[3] "ألعاب %i"
+-msgstr[4] "لعبة %i"
+-msgstr[5] "لعبة %i"
++msgstr[3] "%i ألعاب"
++msgstr[4] "%i لعبة"
++msgstr[5] "%i لعبة"
  
  #, c-format
  msgctxt "theme"
+@@ -2793,7 +2793,7 @@ msgid "LOAD CURRENTLY CONFIGURED PATH"
+ msgstr "تحميل المسار الذي تم تكوينه حاليًا"
+ 
+ msgid "CLEAR (LEAVE BLANK TO RESET TO DEFAULT PATH)"
+-msgstr "(اترك فارغًا لإعادة التعيين إلى المسار الافتراضي) فارغ"
++msgstr "فارغ (اترك فارغًا لإعادة التعيين إلى المسار الافتراضي)"
+ 
+ msgid ""
+ "THIS WILL CREATE DIRECTORIES FOR ALL THE GAME SYSTEMS DEFINED IN "
+@@ -2930,7 +2930,7 @@ msgstr "تعديل"
+ 
+ #, c-format
+ msgid "%i (OF %i)"
+-msgstr "%i (لـ %i)"
++msgstr "%i (من %i)"
+ 
+ #, c-format
+ msgid "%s SELECTED"
 @@ -2946,11 +2946,11 @@ msgstr[5] "محددا %s"
  msgid "%i SELECTED"
  msgid_plural "%i SELECTED"
@@ -202,7 +528,74 @@ index cfc0244..e6b497f 100644
  msgid_plural "%i GAMEPADS DETECTED"
  msgstr[0] "تم اكتشاف %i وحدة تحكم"
 -msgstr[1] "تم اكتشاف وحدة تحكم %i"
-+msgstr[1] "%i تم اكتشاف وحدة تحكم"
++msgstr[1] "تم اكتشاف %i وحدة تحكم"
  msgstr[2] "تم اكتشاف وحدتين تحكّم"
  msgstr[3] "تم اكتشاف %i وحدات تحكم"
  msgstr[4] "تم اكتشاف %i وحدة تحكم"
+@@ -2996,7 +2996,7 @@ msgid "HOLD A BUTTON ON YOUR KEYBOARD TO CONFIGURE IT"
+ msgstr "اضغط باستمرار على أحد الأزرار الموجودة على لوحة المفاتيح لتكوينه"
+ 
+ msgid "PRESS ESC TO SKIP (OR THE QUIT SHORTCUT TO QUIT AT ANY TIME)"
+-msgstr "(أو اختصار الخروج للخروج في أي وقت) اضغط على ESC لتخطي"
++msgstr "اضغط على ESC للتخطي (أو اختصار الخروج للخروج في أي وقت)"
+ 
+ msgid "PRESS ESC TO CANCEL"
+ msgstr "اضغط على ESC للإلغاء"
+@@ -3011,7 +3011,7 @@ msgid "GAMEPAD"
+ msgstr "لوحة لعب"
+ 
+ msgid "HOLD ANY BUTTON 1 SECOND TO SKIP"
+-msgstr "اضغط على أي زر لمدة ثانية 1 للتخطي"
++msgstr "اضغط على أي زر لمدة ثانية واحدة للتخطي"
+ 
+ msgid "NOT DEFINED"
+ msgstr "غير محدد"
+@@ -3167,37 +3167,37 @@ msgid "automatic"
+ msgstr "تلقائي"
+ 
+ msgid "16:9 vertical"
+-msgstr "16: 9 عمودي"
++msgstr "عمودي 16:9"
+ 
+ msgid "16:10 vertical"
+-msgstr "16:10 عمودي"
++msgstr "عمودي 16:10"
+ 
+ msgid "3:2 vertical"
+-msgstr "3: 2 عمودي"
++msgstr "عمودي 3:2"
+ 
+ msgid "4:3 vertical"
+-msgstr "4: 3 عمودي"
++msgstr "عمودي 4:3"
+ 
+ msgid "5:3 vertical"
+-msgstr "5: 3 عمودي"
++msgstr "عمودي 5:3"
+ 
+ msgid "5:4 vertical"
+-msgstr "5: 4 عمودي"
++msgstr "عمودي 5:4"
+ 
+ msgid "8:7 vertical"
+-msgstr "8: 7 عمودي"
++msgstr "عمودي 8:7"
+ 
+ msgid "19.5:9 vertical"
+-msgstr "19.5: 9 عمودي"
++msgstr "عمودي 19.5:9"
+ 
+ msgid "20:9 vertical"
+-msgstr "20: 9 عمودي"
++msgstr "عمودي 20:9"
+ 
+ msgid "21:9 vertical"
+-msgstr "21: 9 عمودي"
++msgstr "عمودي 21:9"
+ 
+ msgid "32:9 vertical"
+-msgstr "32: 9 عمودي"
++msgstr "عمودي 32:9"
+ 
+ msgid "Searching for games..."
+ msgstr "...البحث عن الألعاب"

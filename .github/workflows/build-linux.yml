@@ -1,0 +1,76 @@
+name: Build ES-DE for Linux with our changes
+
+# Same as build.yml, for Linux (SteamOS, Bazzite, Mint, CachyOS...): ES-DE's own AppImage script on Ubuntu 22.04
+# (older system = works on newer ones), with patches/. The AppImage goes into the same release as the Windows build.
+on:
+  schedule:
+    - cron: '47 3 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Build again even if this version already has a Linux build'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Newest ES-DE release
+        id: ver
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(curl -s 'https://gitlab.com/api/v4/projects/es-de%2Femulationstation-de/releases?per_page=10' | jq -r '[.[] | select(.tag_name | test("^v[0-9]+\\.[0-9]+\\.[0-9]+$")) | select(.upcoming_release | not)][0].tag_name')
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          have=false
+          if gh release view "$tag" --json assets -q '.assets[].name' 2>/dev/null | grep -q 'arabic-x64\.AppImage$'; then have=true; fi
+          skip=false
+          if [ "$have" = true ] && [ "${{ inputs.force }}" != "true" ]; then skip=true; fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+          echo "ES-DE $tag, Linux build already there: $have"
+
+      - name: Build tools and libraries
+        if: steps.ver.outputs.skip != 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential clang-format git cmake gettext libharfbuzz-dev libicu-dev libavcodec-dev libavfilter-dev \
+            libavformat-dev libavutil-dev libfreeimage-dev libfreetype6-dev libgit2-dev libcurl4-openssl-dev libpugixml-dev libasound2-dev \
+            libbluetooth-dev libgl1-mesa-dev libpoppler-cpp-dev libfuse2 file wget \
+            libpipewire-0.3-dev libpulse-dev libx11-dev libxext-dev libxrandr-dev libxcursor-dev libxi-dev libxss-dev libxfixes-dev \
+            libxtst-dev libwayland-dev libxkbcommon-dev libdecor-0-dev libegl1-mesa-dev libgles2-mesa-dev libdrm-dev libgbm-dev \
+            libudev-dev libdbus-1-dev libibus-1.0-dev libsamplerate0-dev
+
+      - name: ES-DE source + our changes
+        if: steps.ver.outputs.skip != 'true'
+        run: |
+          git clone --depth 1 --branch ${{ steps.ver.outputs.tag }} https://gitlab.com/es-de/emulationstation-de.git src
+          cd src
+          git apply --3way ../patches/our-code.patch || { echo 'our code changes do not fit this ES-DE version'; exit 1; }
+          if ! git apply --3way ../patches/our-arabic.patch; then git checkout -- locale/po/ar_SA.po; echo "::warning::Arabic translation fixes do not fit: the upstream translation is used"; fi
+
+      - name: Build the AppImage (ES-DE's own script)
+        if: steps.ver.outputs.skip != 'true'
+        working-directory: src
+        run: |
+          bash tools/create_AppImage.sh
+          ls -la *.AppImage
+
+      - name: Release
+        if: steps.ver.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag='${{ steps.ver.outputs.tag }}'
+          app=$(ls src/ES-DE*.AppImage | head -n 1)
+          out="ES-DE-$tag-arabic-x64.AppImage"
+          cp "$app" "$out"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --title "ES-DE $tag (Arabic fixes)" --notes "ES-DE $tag with our changes (see build.yml)."
+          fi
+          gh release upload "$tag" "$out" --clobber

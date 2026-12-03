@@ -27,10 +27,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $rel = Invoke-RestMethod 'https://gitlab.com/api/v4/projects/es-de%2Femulationstation-de/releases?per_page=10'
-          $r = $rel | Where-Object { $_.tag_name -match '^v\d+\.\d+\.\d+$' -and -not $_.upcoming_release } | Select-Object -First 1
+          # ES-DE's code and releases moved from GitLab to its own server (git.es-de.org, a Forgejo) in 2026: GitLab's API answers 403 since
+          $rel = Invoke-RestMethod 'https://git.es-de.org/api/v1/repos/application/es-de-frontend/releases?limit=10'
+          $r = $rel | Where-Object { $_.tag_name -match '^v\d+\.\d+\.\d+$' -and -not $_.prerelease -and -not $_.draft } | Select-Object -First 1
           $tag = $r.tag_name
-          $zip = ($r.assets.links | Where-Object name -match 'x64_Portable\.zip$' | Select-Object -First 1).url
+          $zip = ($r.assets | Where-Object name -match 'x64_Portable\.zip$' | Select-Object -First 1).browser_download_url
           "tag=$tag" >> $env:GITHUB_OUTPUT
           "zip=$zip" >> $env:GITHUB_OUTPUT
           gh release view $tag 2>$null
@@ -44,7 +45,7 @@ jobs:
         if: steps.ver.outputs.skip != 'true'
         shell: pwsh
         run: |
-          git clone --depth 1 --branch ${{ steps.ver.outputs.tag }} https://gitlab.com/es-de/emulationstation-de.git src
+          git clone --depth 1 --branch ${{ steps.ver.outputs.tag }} https://git.es-de.org/application/es-de-frontend.git src
           cd src
           git apply --3way ../patches/our-code.patch
           if ($LASTEXITCODE) { throw 'our code changes do not fit this ES-DE version' }
